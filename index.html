@@ -3,291 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <meta name="text-scale" content="scale">
+
     <title>Oregairu VN на русском</title>
-    
-    <meta name="description" content="Русский перевод визуальных новелл Oregairu.">
-    
-    <meta name="keywords" content="Oregairu VN, Oregairu Zoku, русификатор, русский перевод, скачать, visual novel, визуальная новелла, Android порт, RenPy, Yahari Ore no Seishun">
-    
-    <meta property="og:title" content="Oregairu VN Ru">
-    <meta property="og:description" content="Скачать русский перевод визуальных новелл Oregairu.">
+
+    <meta name="description" content="Русский перевод трилогии визуальных новелл Oregairu: готовые Ren'Py-порты для Windows, Linux, macOS и Android, патч для Nintendo Switch и гайды по рутам.">
+    <meta name="keywords" content="Oregairu VN, Oregairu Zoku, Oregairu Kan, русификатор, русский перевод, скачать, visual novel, визуальная новелла, Android порт, RenPy, Yahari Ore no Seishun">
+
+    <meta property="og:title" content="Oregairu VN на русском">
+    <meta property="og:description" content="Русский перевод трилогии визуальных новелл Oregairu: Ren'Py-порты для ПК, macOS и Android и патч для Nintendo Switch.">
     <meta property="og:url" content="https://iuIce.github.io/oregairu-vn-ru/">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://iuIce.github.io/oregairu-vn-ru/images/og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
 </head>
 <body>
 
-    <div class="background-animation"></div>
+    <a class="skip-link" href="#main">Перейти к играм</a>
 
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">Oregairu VN <span class="highlight">Ru</span></a>
-            <ul class="nav-links">
-                <li><a href="#projects">Проекты</a></li>
-                <li><a href="#download">Скачать</a></li>
-                <li><a href="#guides">Гайды</a></li>
-                <li><a href="#team">Команда</a></li>
-            </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
-            </div>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <div class="container hero-content">
-            <h1>Yahari Game demo Ore no Seishun Love Come wa Machigatteiru.</h1>
-            <p class="subtitle">Русский перевод визуальных новелл Oregairu</p>
-            <div class="hero-buttons">
-                <a href="#download" class="btn btn-primary">Перейти к загрузке <i class="fas fa-arrow-down"></i></a>
-            </div>
+    <header class="bar">
+        <div class="wrap bar-in">
+            <a href="#" class="brand">
+                <svg class="brand-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                    <circle cx="20" cy="22" r="15" fill="#fff" stroke="#1f1f24" stroke-width="2.5"/>
+                    <path d="M29 33l5 3-1.5-5.5" fill="#fff" stroke="#1f1f24" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="7" y="4" width="26" height="12" rx="6" fill="#1f1f24" stroke="#fff" stroke-width="1.8"/>
+                    <path d="M18 16l2 4 2-4" fill="#1f1f24" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="15" cy="10" r="2.2" fill="#ff6ea8"/>
+                    <circle cx="25" cy="10" r="2.2" fill="#38bdf8"/>
+                    <line x1="12" y1="22" x2="28" y2="22" stroke="#129cd6" stroke-width="2.6" stroke-linecap="round"/>
+                    <line x1="14" y1="27" x2="26" y2="27" stroke="#e4488b" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <span>Oregairu VN <b>Ru</b></span>
+            </a>
+            <nav aria-label="Разделы сайта">
+                <a href="#part1">Часть 1</a>
+                <a href="#part2">Zoku</a>
+                <a href="#part3">Kan</a>
+                <a href="https://discord.gg/FKZmN6Casa" target="_blank" rel="noopener">Discord</a>
+            </nav>
         </div>
     </header>
 
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Состояние перевода</h2>
-            <div class="cards-grid">
-                
-                <div class="card">
-                    <div class="card-status done">Готово</div>
-                    <div class="card-icon"><i class="fas fa-heart"></i></div>
-                    <h3>Oregairu (Часть 1)</h3>
-                    <p class="desc">Полный перевод.</p>
-                    <div class="platform-tags">
-                        <span class="tag"><i class="fab fa-windows"></i> <i class="fab fa-linux"></i> Windows & Linux</span>
-                        <span class="tag"><i class="fab fa-apple"></i> Mac</span>
-                        <span class="tag"><i class="fab fa-android"></i> Android</span>
-                    </div>
+    <section class="hero">
+        <div class="wrap hero-in">
+            <div class="hero-copy">
+                <div class="hero-stack">
+                    <h1><img class="hero-logo" src="images/logo-ru.webp" width="560" height="560" alt="Oregairu VN на русском: и в игре «Как и ожидалось, моя школьная романтическая жизнь не удалась»"></h1>
+                    <p class="hero-sub">Русский перевод трилогии визуальных новелл</p>
                 </div>
-
-                <div class="card">
-                    <div class="card-status done">Готово</div>
-                    <div class="card-icon"><i class="fas fa-heart"></i></div>
-                    <h3>Oregairu Zoku (Часть 2)</h3>
-                    <p class="desc">Полный перевод.</p>
-                    <div class="platform-tags">
-                        <span class="tag"><i class="fab fa-windows"></i> <i class="fab fa-linux"></i> Windows & Linux</span>
-                        <span class="tag"><i class="fab fa-apple"></i> Mac</span>
-                        <span class="tag"><i class="fab fa-android"></i> Android</span>
-                    </div>
+                <div class="chips">
+                    <a class="chip" href="#part1">К играм</a>
                 </div>
-
-                <div class="card">
-                    <div class="card-status done">Готово</div>
-                    <div class="card-icon"><i class="fas fa-heart"></i></div>
-                    <h3>Oregairu Kan (Часть 3)</h3>
-                    <p class="desc">Полный перевод.</p>
-                    <div class="platform-tags">
-                        <span class="tag"><i class="fas fa-gamepad"></i> Switch</span>
-                    </div>
-                </div>
-
             </div>
+            <img class="hero-art" src="images/hero.webp" width="900" height="873" fetchpriority="high" alt="Юкино Юкиносита с книгой на стуле">
         </div>
     </section>
 
-    <section id="download" class="section">
-        <div class="container">
-            <h2 class="section-title">Файлы и Установка</h2>
-            
-            <div class="tabs-wrapper">
-                <div class="tabs">
-                    <button class="tab-btn active" data-target="part1">Часть 1</button>
-                    <button class="tab-btn" data-target="part2">Часть 2 (Zoku)</button>
-                    <button class="tab-btn" data-target="part3">Часть 3 (Kan)</button>
-                </div>
-            </div>
+    <main id="main" class="wrap" tabindex="-1">
+        <div class="games">
 
-            <div class="tab-content active" id="part1">
-                <div class="download-card">
-                    <div class="download-header">
-                        <div>
-                            <h3>Oregairu VN 1</h3>
-                            <span class="version">Ren'Py Port</span>
-                        </div>
-                        <a href="#guides" class="btn btn-discord" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fas fa-book"></i> Гайд по рутам</a>
+            <article class="game g1" id="part1">
+                <div class="cover"><img src="images/cover-g1.webp" alt="Юкино и Юи с титульного экрана Oregairu" width="900" height="639"></div>
+                <div class="info">
+                    <p class="part">Часть 1</p>
+                    <h2>Oregairu</h2>
+                    <p class="jp" lang="ja">やはりゲームでも俺の青春ラブコメはまちがっている。</p>
+
+                    <h3>Скачать</h3>
+                    <div class="chips">
+                        <a class="chip" href="https://drive.google.com/drive/folders/17JcG8xw5xn71yIpIR_8OpTtuQepYJWa2?usp=sharing" target="_blank" rel="noopener">Windows и Linux</a>
+                        <a class="chip" href="https://drive.google.com/drive/folders/1H0soZQXE6coPxPe0Y3gPlc0_LEuIRLEo?usp=sharing" target="_blank" rel="noopener">macOS</a>
+                        <a class="chip" href="https://drive.google.com/drive/folders/1N5c0yYb5fXK0riNiIKYO0OWqfl447rXi?usp=sharing" target="_blank" rel="noopener">Android</a>
                     </div>
-                    <div class="download-options">
-                        <div class="option">
-                            <i class="fab fa-windows"></i> <i class="fab fa-linux"></i>
-                            <h4>Windows & Linux</h4>
-                            <p>Распакуйте и запустите .exe / .sh</p>
-                            <a href="https://drive.google.com/drive/folders/17JcG8xw5xn71yIpIR_8OpTtuQepYJWa2?usp=sharing" class="btn btn-small">Скачать PC</a>
-                        </div>
-                        <div class="option">
-                            <i class="fab fa-apple"></i>
-                            <h4>Mac</h4>
-                            <p>Распакуйте и запустите .app</p>
-                            <a href="https://drive.google.com/drive/folders/1H0soZQXE6coPxPe0Y3gPlc0_LEuIRLEo?usp=sharing" class="btn btn-small">Скачать Mac</a>
-                        </div>
-                        <div class="option">
-                            <i class="fab fa-android"></i>
-                            <h4>Android</h4>
-                            <p>Установите APK файл</p>
-                            <a href="https://drive.google.com/drive/folders/1N5c0yYb5fXK0riNiIKYO0OWqfl447rXi?usp=sharing" class="btn btn-small">Скачать APK</a>
-                        </div>
+
+                    <div class="extra">
+                        <a href="https://docs.google.com/document/d/1PF047grVvM8OmPptszP0ghXCSuNJHt6uaOMs5WeSw3M/edit?usp=sharing" target="_blank" rel="noopener">Гайд по рутам</a>
                     </div>
-                    <div class="note">
-                        <i class="fas fa-info-circle"></i> Патч для консолей пока отсутствует.
+                    <p class="hint">Windows — запустите .exe, Linux — .sh, macOS — .app, на Android установите APK. Версии для консолей пока нет.</p>
+                </div>
+                <div class="shots">
+                    <h3>Скриншоты</h3>
+                    <div class="shots-grid">
+                        <a class="shot" href="images/shots/g1-1.webp" data-gallery="g1"><img src="images/shots/g1-1-t.webp" alt="Скриншот первой части: герои за столом в кафе на трассе" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/g1-2.webp" data-gallery="g1"><img src="images/shots/g1-2-t.webp" alt="Скриншот первой части: Хаято, Юмико, Тобэ и остальные в толпе" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/g1-3.webp" data-gallery="g1"><img src="images/shots/g1-3-t.webp" alt="Скриншот первой части: день рождения в ресторане" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/g1-4.webp" data-gallery="g1"><img src="images/shots/g1-4-t.webp" alt="Скриншот первой части: Юкино, Юи и Комачи" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/g1-5.webp" data-gallery="g1"><img src="images/shots/g1-5-t.webp" alt="CG первой части: Юи, Хачиман и Сайка на фестивале" width="960" height="540" loading="lazy"></a>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="tab-content" id="part2">
-                <div class="download-card">
-                    <div class="download-header">
-                        <div>
-                            <h3>Oregairu Zoku</h3>
-                            <span class="version">Ren'Py Port</span>
-                        </div>
-                        <a href="#guides" class="btn btn-discord" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fas fa-book"></i> Гайд по рутам</a>
+            <article class="game zoku" id="part2">
+                <div class="cover"><img src="images/cover-zoku.webp" alt="Титульный экран Oregairu Zoku" width="900" height="759"></div>
+                <div class="info">
+                    <p class="part">Часть 2</p>
+                    <h2>Oregairu Zoku</h2>
+                    <p class="jp" lang="ja">やはりゲームでも俺の青春ラブコメはまちがっている。続</p>
+
+                    <h3>Скачать</h3>
+                    <div class="chips">
+                        <a class="chip" href="https://drive.google.com/drive/folders/1lf8RiD6e6_I0tFDdEqTJh9KCGpmIrwnT?usp=sharing" target="_blank" rel="noopener">Windows и Linux</a>
+                        <a class="chip" href="https://drive.google.com/drive/folders/1djklRm9b0bxvSyrNyLp5F8NSND2b4go-?usp=sharing" target="_blank" rel="noopener">macOS</a>
+                        <a class="chip" href="https://drive.google.com/drive/folders/1_aDNXcsxIALCEO5GwRi_nB-OeJnzMwN3?usp=sharing" target="_blank" rel="noopener">Android</a>
                     </div>
-                    <div class="download-options">
-                        <div class="option">
-                            <i class="fab fa-windows"></i> <i class="fab fa-linux"></i>
-                            <h4>Windows & Linux</h4>
-                            <p>Распакуйте и запустите .exe / .sh</p>
-                            <a href="https://drive.google.com/drive/folders/1lf8RiD6e6_I0tFDdEqTJh9KCGpmIrwnT?usp=sharing" class="btn btn-small">Скачать PC</a>
-                        </div>
-                        <div class="option">
-                            <i class="fab fa-apple"></i>
-                            <h4>Mac</h4>
-                            <p>Распакуйте и запустите .app</p>
-                            <a href="https://drive.google.com/drive/folders/1djklRm9b0bxvSyrNyLp5F8NSND2b4go-?usp=sharing" class="btn btn-small">Скачать Mac</a>
-                        </div>
-                        <div class="option">
-                            <i class="fab fa-android"></i>
-                            <h4>Android</h4>
-                            <p>Установите APK файл</p>
-                            <a href="https://drive.google.com/drive/folders/1_aDNXcsxIALCEO5GwRi_nB-OeJnzMwN3?usp=sharing" class="btn btn-small">Скачать APK</a>
-                        </div>
+
+                    <div class="extra">
+                        <a href="https://docs.google.com/document/d/1PCdZLwrUGJIJ54tTMApEUtktsjVhovsNXDEnxSbHVXU/edit?usp=sharing" target="_blank" rel="noopener">Гайд по рутам</a>
                     </div>
-                    <div class="note">
-                        <i class="fas fa-info-circle"></i> Патч для консолей пока отсутствует.
+                    <p class="hint">Windows — запустите .exe, Linux — .sh, macOS — .app, на Android установите APK. Версии для консолей пока нет.</p>
+                </div>
+                <div class="shots">
+                    <h3>Скриншоты</h3>
+                    <div class="shots-grid">
+                        <a class="shot" href="images/shots/zk-1.webp" data-gallery="zk"><img src="images/shots/zk-1-t.webp" alt="Скриншот Zoku: клуб на выпускном ужине" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/zk-2.webp" data-gallery="zk"><img src="images/shots/zk-2-t.webp" alt="Скриншот Zoku: Саки, Хачиман и Кейка на кухне" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/zk-3.webp" data-gallery="zk"><img src="images/shots/zk-3-t.webp" alt="Скриншот Zoku: Хачиман и Эбина в массажных креслах" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/zk-4.webp" data-gallery="zk"><img src="images/shots/zk-4-t.webp" alt="Скриншот Zoku: Юмико, Юи и Юкино" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/zk-5.webp" data-gallery="zk"><img src="images/shots/zk-5-t.webp" alt="CG Zoku: Комачи, Хачиман и Юкино на кухне" width="960" height="540" loading="lazy"></a>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="tab-content" id="part3">
-                <div class="download-card">
-                    <div class="download-header">
-                        <div>
-                            <h3>Oregairu Kan</h3>
-                            <span class="version">Switch Patch</span>
-                        </div>
-                        <a href="#guides" class="btn btn-discord" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fas fa-book"></i> Гайд по рутам</a>
+            <article class="game kan" id="part3">
+                <div class="cover"><img src="images/cover-kan.webp" alt="Титульный экран Oregairu Kan" width="900" height="759"></div>
+                <div class="info">
+                    <p class="part">Часть 3</p>
+                    <h2>Oregairu Kan</h2>
+                    <p class="jp" lang="ja">やはりゲームでも俺の青春ラブコメはまちがっている。完</p>
+
+                    <h3>Ren'Py-порт</h3>
+                    <div class="chips">
+                        <a class="chip" href="https://drive.google.com/drive/folders/1iD9nuK_V9vY7yjV4lh65sM6MU4UVRsrP?usp=sharing" target="_blank" rel="noopener">Windows и Linux</a>
+                        <a class="chip" href="https://drive.google.com/drive/folders/1clmReKsMdqOEYhVspELRAEJq6j5r1pSf?usp=sharing" target="_blank" rel="noopener">macOS</a>
+                        <a class="chip" href="https://drive.google.com/drive/folders/1yAxlai_kxxdneBzc1Zu0Go_C32mDs62s?usp=sharing" target="_blank" rel="noopener">Android</a>
                     </div>
-                    <div class="download-options">
-                        <div class="option">
-                            <i class="fas fa-gamepad"></i>
-                            <h4>Nintendo Switch</h4>
-                            <p><a href="https://docs.google.com/document/d/1Z0rHAp0IkKEERSTkY_j_Y7YOns7R2swLSk29BYSP6bs/edit?usp=sharing" style="color: inherit; text-decoration: underline;">Инструкция по установке</a></p>
-                            <a href="https://drive.google.com/drive/folders/1umtOQEk1v0hwYp-ws1WIPuwTkzjNNXmV?usp=sharing" class="btn btn-small">Скачать Патч</a>
-                        </div>
+
+                    <h3>Nintendo Switch</h3>
+                    <div class="chips">
+                        <a class="chip" href="https://drive.google.com/drive/folders/1umtOQEk1v0hwYp-ws1WIPuwTkzjNNXmV?usp=sharing" target="_blank" rel="noopener">Патч для Switch</a>
                     </div>
-                    <div class="note">
-                        <i class="fas fa-info-circle"></i> Ознакомьтесь с инструкцией перед установкой.
+                    <div class="extra">
+                        <a href="https://docs.google.com/document/d/1Ggvm7-qvLt7kHxVe6RQBhLb_2f6kp2Z4zP3nhoCUUUE/edit?usp=sharing" target="_blank" rel="noopener">Установка на Switch</a>
+                        <a href="https://docs.google.com/document/d/1Z0rHAp0IkKEERSTkY_j_Y7YOns7R2swLSk29BYSP6bs/edit?usp=sharing" target="_blank" rel="noopener">Установка на эмулятор</a>
+                    </div>
+
+                    <div class="extra">
+                        <a href="https://docs.google.com/document/d/1fSRLpJb5az1gBajTIWvXPFEchniEWT66Z5YJ9QrqmHs/edit?usp=sharing" target="_blank" rel="noopener">Гайд по рутам</a>
+                    </div>
+                    <p class="hint">Перед установкой патча прочитайте инструкцию для своей платформы.</p>
+                </div>
+                <div class="shots">
+                    <h3>Скриншоты</h3>
+                    <div class="shots-grid">
+                        <a class="shot" href="images/shots/kn-1.webp" data-gallery="kn"><img src="images/shots/kn-1-t.webp" alt="Скриншот Kan: вечеринка в караоке" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/kn-2.webp" data-gallery="kn"><img src="images/shots/kn-2-t.webp" alt="Скриншот Kan: клуб за чаем" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/kn-3.webp" data-gallery="kn"><img src="images/shots/kn-3-t.webp" alt="Скриншот Kan: девушки пробуют печенье" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/kn-4.webp" data-gallery="kn"><img src="images/shots/kn-4-t.webp" alt="Скриншот Kan: закатная улица" width="960" height="540" loading="lazy"></a>
+                        <a class="shot" href="images/shots/kn-5.webp" data-gallery="kn"><img src="images/shots/kn-5-t.webp" alt="CG Kan: Саки, Комачи, Хачиман и Кейка" width="960" height="540" loading="lazy"></a>
                     </div>
                 </div>
-            </div>
-
-            <div class="support-container" style="text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05);">
-                <p style="color: var(--text-main); font-size: 1.25rem; font-weight: 600;">
-                    Нашли ошибку в переводе, баг или хотите поддержать? 
-                    <br>
-                    Присоединяйтесь к нашему <a href="https://discord.gg/FKZmN6Casa" target="_blank" style="color: #FF4B94; text-decoration: underline;">Discord серверу</a> для обсуждения.
-                </p>
-            </div>
+            </article>
 
         </div>
-    </section>
 
-    <section id="guides" class="section">
-        <div class="container">
-            <h2 class="section-title">Гайды по рутам</h2>
-            <div class="cards-grid">
-                
-                <div class="card" style="text-align: center;">
-                    <div class="card-icon" style="font-size: 3rem; margin-bottom: 15px;"><i class="fas fa-book"></i></div>
-                    <h3>Oregairu (Часть 1)</h3>
-                    <p class="desc">Подробный гайд по рутам для первой части.</p>
-                    <a href="https://docs.google.com/document/d/1t-CCy8jLD37YW43PXnYk_tUQPaf1sOz_/edit?usp=sharing&ouid=105696199102013754606&rtpof=true&sd=true" class="btn btn-primary" style="margin-top: 10px;">Перейти <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="card" style="text-align: center;">
-                    <div class="card-icon" style="font-size: 3rem; margin-bottom: 15px;"><i class="fas fa-book"></i></div>
-                    <h3>Oregairu Zoku (Часть 2)</h3>
-                    <p class="desc">Подробный гайд по рутам для второй части.</p>
-                    <a href="https://docs.google.com/document/d/1eSj9yMpCqdYu5Zv_79sw-kvrj4JG2czh/edit?usp=sharing&ouid=105696199102013754606&rtpof=true&sd=true" class="btn btn-primary" style="margin-top: 10px;">Перейти <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="card" style="text-align: center;">
-                    <div class="card-icon" style="font-size: 3rem; margin-bottom: 15px;"><i class="fas fa-book"></i></div>
-                    <h3>Oregairu Kan (Часть 3)</h3>
-                    <p class="desc">Подробный гайд по рутам для третьей части.</p>
-                    <a href="https://docs.google.com/document/d/1fSRLpJb5az1gBajTIWvXPFEchniEWT66Z5YJ9QrqmHs/edit?usp=sharing" class="btn btn-primary" style="margin-top: 10px;">Перейти <i class="fas fa-arrow-right"></i></a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="team" class="section">
-        <div class="container">
-            <h2 class="section-title">Над проектом работали</h2>
-            
-            <div class="team-grid">
-                <div class="team-block">
-                    <h3>Oregairu VN 1</h3>
-                    <ul class="team-list">
-                        <li><i class="fas fa-user"></i> Ice</li>
-                        <li><i class="fas fa-user"></i> Gertram</li>
-                    </ul>
-                </div>
-                
-                <div class="team-block">
-                    <h3>Oregairu Zoku</h3>
-                    <ul class="team-list">
-                        <li><i class="fas fa-user"></i> Ice</li>
-                        <li><i class="fas fa-user"></i> cleanerv</li>
-                        <li><i class="fas fa-user"></i> Gertram</li>
-                    </ul>
-                </div>
-                
-                <div class="team-block">
-                    <h3>Oregairu Kan</h3>
-                    <ul class="team-list">
-                        <li><i class="fas fa-user"></i> Ice</li>
-                        <li><i class="fas fa-user"></i> cleanerv</li>
-                        <li><i class="fas fa-user"></i> Gertram</li>
-                    </ul>
+        <section class="bottom">
+            <div class="panel">
+                <h2>Ошибки и вопросы</h2>
+                <p>Нашли опечатку, ошибку в переводе или баг — пишите в Discord. Там же новости об обновлениях и можно поддержать проект.</p>
+                <div class="chips">
+                    <a class="chip" href="https://discord.gg/FKZmN6Casa" target="_blank" rel="noopener">Discord-сервер</a>
                 </div>
             </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <div class="container footer-content">
-            <div class="socials">
-                <a href="https://discord.gg/FKZmN6Casa" target="_blank"><i class="fab fa-discord"></i></a>
+            <div class="panel">
+                <h2>Над проектами работали</h2>
+                <dl class="team">
+                    <dt>Oregairu</dt>
+                    <dd>Ice, Gertram</dd>
+                    <dt>Oregairu Zoku</dt>
+                    <dd>Ice, cleanerv, Gertram</dd>
+                    <dt>Oregairu Kan</dt>
+                    <dd>Ice, cleanerv, Gertram</dd>
+                </dl>
             </div>
-            <p>OreGairu VN Ru<br>Неофициальный фанатский перевод.</p>
-        </div>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <p>Oregairu VN Ru — неофициальный фанатский перевод. Игры и иллюстрации принадлежат их правообладателям: © Wataru Watari, Ponkan8, MAGES.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <dialog class="lb" id="lightbox" closedby="any" aria-labelledby="lb-caption">
+        <div class="lb-stage">
+            <button type="button" class="lb-x" aria-label="Закрыть">&#10005;</button>
+            <button type="button" class="lb-nav lb-prev" aria-label="Предыдущий скриншот">&#8249;</button>
+            <figure class="lb-figure">
+                <img class="lb-img" src="" alt="" width="1600" height="900">
+                <figcaption class="lb-bar">
+                    <span id="lb-caption"></span>
+                    <span class="lb-count" id="lb-count"></span>
+                </figcaption>
+            </figure>
+            <button type="button" class="lb-nav lb-next" aria-label="Следующий скриншот">&#8250;</button>
+        </div>
+    </dialog>
+
 </body>
-
 </html>
-
-
