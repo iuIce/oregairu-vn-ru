@@ -1,31 +1,141 @@
-document.addEventListener('DOMContentLoaded', () => {
-    
+(() => {
+    const dialog = document.getElementById('lightbox');
+    if (!dialog) return;
 
-    const tabs = document.querySelectorAll('.tab-btn');
-    const contents = document.querySelectorAll('.tab-content');
+    const img = dialog.querySelector('.lb-img');
+    const caption = document.getElementById('lb-caption');
+    const count = document.getElementById('lb-count');
+    const prevBtn = dialog.querySelector('.lb-prev');
+    const nextBtn = dialog.querySelector('.lb-next');
+    const closeBtn = dialog.querySelector('.lb-x');
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
+    const galleries = new Map();
+    for (const link of document.querySelectorAll('.shot[data-gallery]')) {
+        const key = link.dataset.gallery;
+        if (!galleries.has(key)) galleries.set(key, []);
+        galleries.get(key).push(link);
+    }
 
-            tabs.forEach(t => t.classList.remove('active'));
-            contents.forEach(c => c.classList.remove('active'));
+    let currentGroup = [];
+    let currentIndex = 0;
+    let loadSeq = 0;
 
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+            return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+    }
 
-            tab.classList.add('active');
-            const targetId = tab.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
-        });
-    });
+    function supportsTopLayerExit() {
+        return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
 
+    async function closeTopLayer() {
+        if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+        if (!supportsTopLayerExit()) {
+            dialog.setAttribute('data-closing', '');
+            const animations = dialog.getAnimations({ subtree: true });
+            if (animations.length > 0) {
+                await Promise.race([
+                    Promise.allSettled(animations.map((a) => a.finished)),
+                    new Promise((r) => setTimeout(r, 400)),
+                ]);
+            }
+            if (!dialog.hasAttribute('data-closing')) return;
+            dialog.removeAttribute('data-closing');
+        }
+        dialog.close();
+    }
 
-    const burger = document.querySelector('.burger');
-    const nav = document.querySelector('.nav-links');
-    
-    if(burger) {
-        burger.addEventListener('click', () => {
-            nav.classList.toggle('nav-active');
+    function preload(index) {
+        if (currentGroup.length < 2) return;
+        const nextIdx = (index + 1) % currentGroup.length;
+        const pre = new Image();
+        pre.src = currentGroup[nextIdx].href;
+    }
 
-            burger.classList.toggle('toggle');
+    function showSlide(index) {
+        if (!currentGroup.length) return;
+        currentIndex = (index + currentGroup.length) % currentGroup.length;
+        const item = currentGroup[currentIndex];
+        const thumb = item.querySelector('img');
+        const alt = thumb?.alt || '';
+        const seq = ++loadSeq;
+
+        caption.textContent = alt;
+        count.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
+        img.alt = alt;
+        img.dataset.loading = 'true';
+
+        const loader = new Image();
+        loader.src = item.href;
+        const finish = () => {
+            if (seq !== loadSeq) return;
+            img.src = item.href;
+            img.dataset.loading = 'false';
+            preload(currentIndex);
+        };
+        if (loader.complete) {
+            finish();
+        } else {
+            loader.addEventListener('load', finish, { once: true });
+            loader.addEventListener('error', finish, { once: true });
+        }
+    }
+
+    for (const [key, items] of galleries) {
+        items.forEach((link, idx) => {
+            link.addEventListener('click', (e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                currentGroup = items;
+                dialog.removeAttribute('data-closing');
+                showSlide(idx);
+                dialog.showModal();
+            });
         });
     }
-});
+
+    prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+    closeBtn.addEventListener('click', () => closeTopLayer());
+
+    dialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeTopLayer();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            showSlide(currentIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            showSlide(currentIndex + 1);
+        }
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        dialog.addEventListener('pointerdown', (e) => {
+            pressedOutside = outside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e)) closeTopLayer();
+        });
+    }
+})();
