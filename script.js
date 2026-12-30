@@ -2,6 +2,7 @@
     const dialog = document.getElementById('lightbox');
     if (!dialog) return;
 
+    const stage = dialog.querySelector('.lb-stage');
     const img = dialog.querySelector('.lb-img');
     const caption = document.getElementById('lb-caption');
     const count = document.getElementById('lb-count');
@@ -59,9 +60,11 @@
 
     function preload(index) {
         if (currentGroup.length < 2) return;
-        const nextIdx = (index + 1) % currentGroup.length;
-        const pre = new Image();
-        pre.src = currentGroup[nextIdx].href;
+        for (const offset of [1, -1]) {
+            const targetIdx = (index + offset + currentGroup.length) % currentGroup.length;
+            const pre = new Image();
+            pre.src = currentGroup[targetIdx].href;
+        }
     }
 
     function showSlide(index) {
@@ -70,26 +73,42 @@
         const item = currentGroup[currentIndex];
         const thumb = item.querySelector('img');
         const alt = thumb?.alt || '';
+        const thumbSrc = thumb?.currentSrc || thumb?.src || '';
         const seq = ++loadSeq;
 
         caption.textContent = alt;
         count.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
         img.alt = alt;
+
+        if (img.src === item.href) {
+            img.dataset.loading = 'false';
+            preload(currentIndex);
+            return;
+        }
+
+        if (thumbSrc) img.src = thumbSrc;
         img.dataset.loading = 'true';
 
         const loader = new Image();
         loader.src = item.href;
-        const finish = () => {
+        const onLoad = () => {
             if (seq !== loadSeq) return;
             img.src = item.href;
             img.dataset.loading = 'false';
             preload(currentIndex);
         };
-        if (loader.complete) {
-            finish();
+        const onError = () => {
+            if (seq !== loadSeq) return;
+            img.dataset.loading = 'false';
+            if (!thumbSrc) {
+                caption.textContent = alt ? `${alt} — не удалось загрузить изображение` : 'Не удалось загрузить изображение';
+            }
+        };
+        if (loader.complete && loader.naturalWidth > 0) {
+            onLoad();
         } else {
-            loader.addEventListener('load', finish, { once: true });
-            loader.addEventListener('error', finish, { once: true });
+            loader.addEventListener('load', onLoad, { once: true });
+            loader.addEventListener('error', onError, { once: true });
         }
     }
 
@@ -125,17 +144,19 @@
         }
     });
 
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-        let pressedOutside = false;
-        const outside = (e) => {
-            const r = dialog.getBoundingClientRect();
-            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
-        dialog.addEventListener('pointerdown', (e) => {
-            pressedOutside = outside(e);
-        });
-        dialog.addEventListener('pointerup', (e) => {
-            if (pressedOutside && outside(e)) closeTopLayer();
-        });
-    }
+    let pressedDismissArea = false;
+    const isDismissArea = (e) => {
+        if (e.target === stage) return true;
+        if (e.target !== dialog) return false;
+        const r = dialog.getBoundingClientRect();
+        const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        return outside ? !('closedBy' in HTMLDialogElement.prototype) : true;
+    };
+    dialog.addEventListener('pointerdown', (e) => {
+        pressedDismissArea = isDismissArea(e);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+        if (pressedDismissArea && isDismissArea(e)) closeTopLayer();
+        pressedDismissArea = false;
+    });
 })();
